@@ -10,9 +10,9 @@ body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:20px}
 .card{max-width:420px;margin:30px auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
 h2{text-align:center}
 input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px}
-button{background:#4f46e5;color:#fff;border:none;font-weight:bold;cursor:pointer}
+button{background:#4f46e5;color:#fff;border:none;font-weight:bold}
 .switch{background:#eef2ff;color:#3730a3}
-#msg{text-align:center;font-size:14px;min-height:20px}
+#msg{text-align:center;font-size:15px;min-height:24px;color:#b91c1c;font-weight:bold}
 .hidden{display:none}
 </style>
 </head>
@@ -32,63 +32,85 @@ button{background:#4f46e5;color:#fff;border:none;font-weight:bold;cursor:pointer
 <input id="phone" placeholder="Phone / WhatsApp number">
 <input id="reg_email" type="email" placeholder="Email">
 <input id="reg_password" type="password" placeholder="Create password">
-<button onclick="register()">Create Account</button>
-<button class="switch" onclick="showLogin()">Already have account? Login</button>
+<button type="button" id="registerBtn">Create Account</button>
+<button type="button" class="switch" id="toLoginBtn">Already have account? Login</button>
 </div>
 
 <div id="loginBox" class="hidden">
 <input id="login_email" type="email" placeholder="Email">
 <input id="login_password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button class="switch" onclick="showRegister()">New student? Register</button>
+<button type="button" id="loginBtn">Login</button>
+<button type="button" class="switch" id="toRegisterBtn">New student? Register</button>
 </div>
 </div>
 
 <script>
-const supabaseClient = supabase.createClient(
-  "https://tsxhklyqsyhhqotfaykc.supabase.co",
-  "sb_publishable_v3743VYk_VqAROCMIIi3rA_wes-vjyv"
-);
 const msg = document.getElementById("msg");
+let client = null;
 
-function showLogin(){
+try {
+  client = window.supabase.createClient(
+    "https://tsxhklyqsyhhqotfaykc.supabase.co",
+    "sb_publishable_v3743VYk_VqAROCMIIi3rA_wes-vjyv"
+  );
+} catch(e) {
+  msg.textContent = "Supabase failed to load: " + e.message;
+}
+
+document.getElementById("toLoginBtn").onclick = function(){
   document.getElementById("registerBox").classList.add("hidden");
   document.getElementById("loginBox").classList.remove("hidden");
   msg.textContent = "";
-}
-function showRegister(){
+};
+
+document.getElementById("toRegisterBtn").onclick = function(){
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("registerBox").classList.remove("hidden");
   msg.textContent = "";
-}
+};
 
-async function register(){
+document.getElementById("registerBtn").onclick = async function(){
+  const email = document.getElementById("reg_email").value.trim();
+  const password = document.getElementById("reg_password").value;
+  if(!email || password.length < 6){
+    msg.textContent = "Enter valid email and password of 6+ characters";
+    return;
+  }
   msg.textContent = "Creating account...";
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: document.getElementById("reg_email").value.trim(),
-    password: document.getElementById("reg_password").value,
-    options: { data: {
-      full_name: document.getElementById("full_name").value.trim(),
-      student_class: document.getElementById("student_class").value,
-      school: document.getElementById("school").value.trim(),
-      phone: document.getElementById("phone").value.trim()
-    }}
-  });
-  if(error){ msg.textContent = error.message; return; }
-  msg.textContent = "Account created. Check your email to confirm, then login.";
-  showLogin();
-}
+  try {
+    const result = await client.auth.signUp({
+      email: email,
+      password: password,
+      options: { data: {
+        full_name: document.getElementById("full_name").value.trim(),
+        student_class: document.getElementById("student_class").value,
+        school: document.getElementById("school").value.trim(),
+        phone: document.getElementById("phone").value.trim()
+      }}
+    });
+    if(result.error){ msg.textContent = result.error.message; return; }
+    msg.style.color = "green";
+    msg.textContent = "Account created. Check email to confirm, then login.";
+  } catch(e) {
+    msg.textContent = "Error: " + e.message;
+  }
+};
 
-async function login(){
+document.getElementById("loginBtn").onclick = async function(){
   msg.textContent = "Logging in...";
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: document.getElementById("login_email").value.trim(),
-    password: document.getElementById("login_password").value
-  });
-  if(error){ msg.textContent = error.message; return; }
-  msg.textContent = "Login successful";
-  window.location.href = "dashboard.html";
-}
+  try {
+    const result = await client.auth.signInWithPassword({
+      email: document.getElementById("login_email").value.trim(),
+      password: document.getElementById("login_password").value
+    });
+    if(result.error){ msg.textContent = result.error.message; return; }
+    msg.style.color = "green";
+    msg.textContent = "Login successful";
+    window.location.href = "dashboard.html";
+  } catch(e) {
+    msg.textContent = "Error: " + e.message;
+  }
+};
 </script>
 </body>
 </html>
