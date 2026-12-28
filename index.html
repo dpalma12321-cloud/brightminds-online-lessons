@@ -115,18 +115,9 @@
 </footer>
 <script>
 function register() {
-  var name = document.getElementById('name').value;
-  var studentClass = document.getElementById('class').value;
-  var school = document.getElementById('school').value;
-  var phone = document.getElementById('phone').value;
-  if (name == "" || school == "" || phone == "") {
-    alert("Please fill all boxes");
-    return;
-  }
-  var message = "Hello BrightMinds, I want to register.%0A%0AName: " + name + "%0AClass: " + studentClass + "%0ASchool: " + school + "%0AWhatsApp: " + phone;
-  window.open("https://wa.me/2347048418015?text=" + message, "_blank");
+  window.location.href = "auth.html";
 }
 </script>
-  <a href="auth.html" class="...">Register Now</a>
+  <a class="whatsapp-float" href="https://wa.me/2347048418015?text=Hello%20BrightMinds,%20I%20have%20a%20question" target="_blank">💬 WhatsApp Us</a>
 </body>
 </html>
