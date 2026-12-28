@@ -16,6 +16,11 @@
   .card { background:white; padding:20px; border-radius:12px; margin:15px 0; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
   .price { text-align:center; font-size:28px; font-weight:bold; color:#0b2c5c; }
   footer { background:#0b2c5c; color:white; text-align:center; padding:20px; }
+  table { width:100%; border-collapse:collapse; background:white; }
+  th { background:#0b2c5c; color:white; padding:12px; text-align:left; }
+  td { padding:12px; border-bottom:1px solid #ddd; }
+  input, select { width:100%; padding:13px; margin:8px 0 15px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; font-size:16px; }
+  label { font-weight:bold; }
 </style>
 </head>
 <body>
@@ -24,7 +29,7 @@
   <h1>Bright<span>Minds</span></h1>
   <p>Online Lessons for Secondary School Students</p>
   <p>Learn from home. Understand better. Score higher.</p>
-  <a class="btn" href="#">Register Now</a>
+  <a class="btn" href="#Register">Register Now</a>
 </header>
 
 <section>
@@ -40,7 +45,37 @@
   <div class="card">
     <p class="price">₦2,000</p>
     <p style="text-align:center;">Access to all subjects for the launch month.<br>Live online classes, notes, and quizzes included.</p>
-    <p style="text-align:center;"><a class="btn" href="#">Join BrightMinds</a></p>
+    <p style="text-align:center;"><a class="btn" href="#Register">Join BrightMinds</a></p>
+  </div>
+</section>
+<section>
+  <h2>Class Timetable</h2>
+  <table>
+    <tr><th>Day</th><th>Subject</th><th>Time</th></tr>
+    <tr><td>Monday</td><td>Mathematics</td><td>4:00 PM</td></tr>
+    <tr><td>Tuesday</td><td>Chemistry</td><td>4:00 PM</td></tr>
+    <tr><td>Wednesday</td><td>English Language</td><td>4:00 PM</td></tr>
+    <tr><td>Thursday</td><td>Physics</td><td>4:00 PM</td></tr>
+    <tr><td>Friday</td><td>Biology</td><td>4:00 PM</td></tr>
+    <tr><td>Saturday</td><td>Revision & Quizzes</td><td>10:00 AM</td></tr>
+  </table>
+</section>
+
+<section id="register">
+  <h2>Register Now</h2>
+  <div class="card">
+    <label>Student Full Name</label>
+    <input id="name" placeholder="Enter full name">
+    <label>Class</label>
+    <select id="class">
+      <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+      <option>SS 1</option><option>SS 2</option><option>SS 3</option>
+    </select>
+    <label>School Name</label>
+    <input id="school" placeholder="Enter school name">
+    <label>Parent/Student WhatsApp Number</label>
+    <input id="phone" placeholder="e.g. 08012345678">
+    <button class="btn" style="width:100%;" onclick="register()">Send Registration on WhatsApp</button>
   </div>
 </section>
 
@@ -48,6 +83,19 @@
   <p>BrightMinds Online Lessons</p>
   <p>Quality teaching, affordable price.</p>
 </footer>
-
+<script>
+function register() {
+  var name = document.getElementById('name').value;
+  var studentClass = document.getElementById('class').value;
+  var school = document.getElementById('school').value;
+  var phone = document.getElementById('phone').value;
+  if (name == "" || school == "" || phone == "") {
+    alert("Please fill all boxes");
+    return;
+  }
+  var message = "Hello BrightMinds, I want to register.%0A%0AName: " + name + "%0AClass: " + studentClass + "%0ASchool: " + school + "%0AWhatsApp: " + phone;
+  window.open("https://wa.me/2349132666459?text=" + message, "_blank");
+}
+</script>
 </body>
 </html>
