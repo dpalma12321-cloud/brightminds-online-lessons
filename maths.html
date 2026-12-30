@@ -14,6 +14,7 @@
   li { margin:10px 0; }
   footer { background:#0b2c5c; color:white; text-align:center; padding:20px; }
 </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header>
@@ -30,5 +31,14 @@
   <p style="text-align:center;"><a class="btn" href="index.html#register">Join Maths Class</a></p>
 </section>
 <footer><p>BrightMinds Online Lessons</p></footer>
+<script>
+const supabaseClient = supabase.createClient(
+  "https://tsxhklyqsyhhqotfaykc.supabase.co",
+  "sb_publishable_v3743VYk_VqAROCMIIi3rA_wes-vjyv"
+);
+supabaseClient.auth.getUser().then(({data}) => {
+  if(!data.user) window.location.href = "auth.html";
+});
+</script>
 </body>
 </html>
