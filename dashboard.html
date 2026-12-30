@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - BrightMinds</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1a2a44}
+header{background:#0b2c5c;color:white;padding:30px 20px;text-align:center}
+section{padding:25px 20px;max-width:800px;margin:auto}
+.card{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.btn{display:inline-block;background:#f2b705;color:#0b2c5c;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;border:none;font-size:16px;margin:5px}
+h2{color:#0b2c5c}
+</style>
+</head>
+<body>
+<header>
+<h1>Student Dashboard</h1>
+<p id="welcome">Loading...</p>
+</header>
+
+<section>
+<div class="card">
+<h2>My Subjects</h2>
+<p>Mathematics, English, Physics, Chemistry, Biology</p>
+<a class="btn" href="maths.html">Mathematics</a>
+<a class="btn" href="index.html">Home</a>
+</div>
+
+<div class="card">
+<h2>Class Timetable</h2>
+<p>Mon - Fri: 4:00 PM</p>
+<p>Saturday Revision: 10:00 AM</p>
+</div>
+
+<div class="card">
+<h2>Account</h2>
+<p id="email"></p>
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<script>
+const supabaseClient = supabase.createClient(
+  "https://tsxhklyqsyhhqotfaykc.supabase.co",
+  "sb_publishable_v3743VYk_VqAROCMIIi3rA_wes-vjyv"
+);
+
+async function loadUser(){
+  const { data } = await supabaseClient.auth.getUser();
+  if(!data.user){
+    window.location.href = "auth.html";
+    return;
+  }
+  const name = data.user.user_metadata.full_name || "Student";
+  const cls = data.user.user_metadata.student_class || "";
+  document.getElementById("welcome").textContent = "Welcome, " + name + " " + cls;
+  document.getElementById("email").textContent = data.user.email;
+}
+
+async function logout(){
+  await supabaseClient.auth.signOut();
+  window.location.href = "auth.html";
+}
+
+loadUser();
+</script>
+</body>
+</html>
