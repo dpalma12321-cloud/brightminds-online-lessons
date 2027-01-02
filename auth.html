@@ -149,8 +149,12 @@ document.getElementById("updatePasswordBtn").onclick = async function(){
   document.getElementById("loginBox").classList.remove("hidden");
 };
 </script>
-  <script>
-if(new URLSearchParams(window.location.search).get("login")) showLogin();
-  </script>
+<script>
+window.addEventListener("load", function(){
+  if(window.location.search.includes("login")){
+    showLogin();
+  }
+});
+</script>
 </body>
 </html>
